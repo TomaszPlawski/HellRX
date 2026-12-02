@@ -130,9 +130,12 @@ static void draw(bool full)
         A->blit_status();
         A->blit_full();
     } else {
-        /* Only the two raster pages change while sampling audio. */
+        /* Only the two raster pages change while sampling audio.  blit_page
+           updates the radio LCD without publishing a K5Viewer frame, so
+           explicitly mirror the new raster to UV Studio as well. */
         A->blit_page(3u);
         A->blit_page(4u);
+        A->viewer_update();
     }
 }
 

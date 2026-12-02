@@ -28,6 +28,10 @@ BEAM2 capability). Install `HellRX.app` with UV Studio's Apps view, then start
 the app from the radio's Apps menu. Hell RX receives only; its tuning controls
 adjust and save the receive frequency but do not transmit.
 
+When a raster refreshes, the app updates both the radio LCD and UV Studio's
+Live Viewer. The viewer frame is sent through the API-level-3 `viewer_update`
+service after the LCD pages are refreshed.
+
 For useful results, tune to a Hell signal and use a receive mode that outputs
 the Hell audio. On FM, keeping squelch open can help with weak signals.
 
